@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' blob: data:; media-src blob:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'"
+  />
+  <title>FrameFold — Ultrawide HUD for OBS</title>
+  <link rel="stylesheet" href="studio.css" />
+  <header>
+    <div class="logo">
+      <svg
+        width="36"
+        height="36"
+        viewBox="0 0 36 36"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="4"
+      >
+        <path d="M3 14V5H14M22 5H33V14M33 22V31H22M14 31H3V22" />
+        <path d="M10 18H26" /></svg
+      >FrameFold
+    </div>
+    <div class="tools">
+      <button id="help">Quick guide</button
+      ><button id="export" class="primary">↓　Export OBS script</button>
+    </div>
+  </header>
+  <main>
+    <section class="screen">
+      <div class="heading">
+        <h2>Stream preview</h2>
+        <span class="tag" id="mode">Demo</span>
+        <div class="spacer"></div>
+        <select id="res" aria-label="Output resolution">
+          <option value="1280">720p</option>
+          <option selected value="1920">1080p</option>
+          <option value="2560">1440p</option></select
+        ><button id="pop">↗　Projector</button>
+      </div>
+      <canvas
+        width="1920"
+        height="1080"
+        id="out"
+        aria-label="16 by 9 output. Drag the selected HUD here to reposition it."
+      ></canvas>
+      <div class="under">
+        <span><i></i> <span id="status">Sample feed</span></span
+        ><span>16:9　/　<span id="dimensions"></span></span>
+      </div>
+      <div class="heading">
+        <h2>Ultrawide source</h2>
+        <span class="spacer"></span><small id="size"></small
+        ><button id="file">Open image</button
+        ><input
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          hidden
+          id="picker"
+        /><button class="primary" id="capture">＋　Capture</button>
+      </div>
+      <canvas
+        id="src"
+        aria-label="Source view. Drag any marked region here to change the selection."
+      ></canvas>
+      <p>
+        Drag a box here to choose what to copy. Drag it in the preview to place
+        it.
+      </p>
+    </section>
+    <aside>
+      <div class="heading">
+        <h2>Layout</h2>
+        <span class="spacer"></span><button id="reset">Reset</button>
+      </div>
+      <div class="padded">
+        <label for="presets">Saved layouts</label>
+        <div class="flex">
+          <select id="presets">
+            <option value="">Current layout</option></select
+          ><button id="save">Save</button
+          ><button
+            id="forget"
+            title="Delete selected layout"
+            aria-label="Delete selected layout"
+          >
+            ×
+          </button>
+        </div>
+        <div class="flex space">
+          <h3>HUD regions</h3>
+          <button id="add">＋ Add</button>
+        </div>
+        <div id="layers"></div>
+        <div class="flex">
+          <input aria-label="Region name" maxlength="25" id="name" /><button
+            id="remove"
+          >
+            Remove
+          </button>
+        </div>
+        <div id="ranges"></div>
+      </div>
+      <div class="bottom">
+        <button id="sample">Load demo</button><button id="png">Save PNG</button>
+      </div>
+      <p id="info" role="status"></p>
+    </aside>
+  </main>
+  <dialog id="guide">
+    <form method="dialog"><button style="float: right">Close</button></form>
+    <h2>Quick guide</h2>
+    <p>
+      1. Open an ultrawide screenshot or capture your game window. Choose a
+      window without private information. Capture is video only.
+    </p>
+    <p>
+      2. Select or add a HUD region. Frame the original with the lower canvas,
+      then drag the copy on the upper preview. These are rectangular copies,
+      including background pixels. Save a separate layout for each game and
+      aspect ratio.
+    </p>
+    <p>
+      3. Share the Projector window or use OBS Window Capture. Keep both windows
+      visible. Set up game audio separately.
+    </p>
+    <p>
+      4. For native OBS output, export the Lua script. In OBS use Tools →
+      Scripts → +, enter the name of an active source matching the input aspect
+      ratio, then click Create scene. Use a 16:9 base canvas. Inspect the new
+      scene before going live.
+    </p>
+    <p>
+      Capture stays local. Use Stop or your browser's stop-sharing control to
+      end it. Saved layouts contain only names and coordinates.
+    </p>
+  </dialog>
+  <script src="demo.js"></script>
+  <script src="obs.js"></script>
+  <script src="layout.js"></script>
+  <script src="studio.js"></script>
+</html>
